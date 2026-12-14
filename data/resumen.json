@@ -1,0 +1,48 @@
+{
+  "global": { "tasa_cancelacion": 37.49, "total_reservas": 117395, "canceladas": 44009 },
+  "hotel": [
+    { "tipo": "Hotel resort", "tasa": 28.1, "desc": "Resort en el Algarve" },
+    { "tipo": "Hotel urbano", "tasa": 42.2, "desc": "Hotel de ciudad en Lisboa" }
+  ],
+  "lead_time": [
+    { "tipo": "0 – 7 días", "tasa": 9.69, "desc": "Reserva de última hora" },
+    { "tipo": "8 – 30 días", "tasa": 28.1, "desc": "Antelación baja" },
+    { "tipo": "31 – 90 días", "tasa": 37.9, "desc": "Antelación media" },
+    { "tipo": "91 – 180 días", "tasa": 44.9, "desc": "Antelación alta" },
+    { "tipo": "Más de 180 días", "tasa": 57.2, "desc": "Reserva a más de seis meses" }
+  ],
+  "month": [
+    { "mes": "Ene", "tasa": 31.0 },
+    { "mes": "Feb", "tasa": 33.8 },
+    { "mes": "Mar", "tasa": 32.5 },
+    { "mes": "Abr", "tasa": 41.1 },
+    { "mes": "May", "tasa": 40.1 },
+    { "mes": "Jun", "tasa": 41.8 },
+    { "mes": "Jul", "tasa": 37.8 },
+    { "mes": "Ago", "tasa": 38.1 },
+    { "mes": "Sep", "tasa": 39.5 },
+    { "mes": "Oct", "tasa": 38.5 },
+    { "mes": "Nov", "tasa": 31.8 },
+    { "mes": "Dic", "tasa": 35.9 }
+  ],
+  "heatmap": {
+    "lead_bins": ["0-7", "8-30", "31-90", "91-180", "+180"],
+    "segments": ["Directo", "Corporativo", "Agencia offline", "Agencia online", "Grupos"],
+    "values": [
+      [8.0, 8.8, 12.1, 9.6, 17.5],
+      [19.4, 17.5, 20.4, 32.2, 35.1],
+      [20.7, 39.4, 29.3, 39.8, 53.1],
+      [19.4, 57.0, 38.5, 44.7, 64.2],
+      [25.4, null, 46.3, 53.6, 71.9]
+    ]
+  },
+  "origen": [
+    { "tipo": "Internacional", "tasa": 23.8, "desc": "Residentes fuera de Portugal" },
+    { "tipo": "Portugal", "tasa": 58.1, "desc": "Residentes en Portugal" }
+  ],
+  "solicitudes": [
+    { "tipo": "0 solicitudes", "tasa": 48.3, "desc": "Sin ninguna petición especial" },
+    { "tipo": "1 solicitud", "tasa": 22.2, "desc": "Al menos una petición" },
+    { "tipo": "2+ solicitudes", "tasa": 21.4, "desc": "Dos o más peticiones" }
+  ]
+}

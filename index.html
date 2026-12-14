@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¿Quién cancela? · Señales de riesgo en reservas hoteleras</title>
+    <meta name="description" content="Una historia de datos sobre 117.395 reservas hoteleras, 44.009 ausencias y las señales que las predicen.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Inter:wght@300..900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+</head>
+<body>
+
+    <div id="loading">
+        <div class="loading-inner">
+            <div class="loading-bar"><span></span></div>
+            <p class="loading-text">Preparando la historia…</p>
+        </div>
+    </div>
+
+    <div id="progress-bar"></div>
+
+    <nav id="chapter-nav" aria-label="Navegación de capítulos">
+        <button class="chapter-dot" data-target="0" data-tooltip="El problema"></button>
+        <button class="chapter-dot" data-target="1" data-tooltip="La antelación"></button>
+        <button class="chapter-dot" data-target="2" data-tooltip="El calendario"></button>
+        <button class="chapter-dot" data-target="3" data-tooltip="La combinación"></button>
+        <button class="chapter-dot" data-target="4" data-tooltip="El origen"></button>
+        <button class="chapter-dot" data-target="5" data-tooltip="El que pide"></button>
+        <button class="chapter-dot" data-target="6" data-tooltip="El hotel"></button>
+        <button class="chapter-dot" data-target="7" data-tooltip="La acción"></button>
+    </nav>
+
+    <section id="hero">
+        <div class="hero-orb hero-orb-1"></div>
+        <div class="hero-orb hero-orb-2"></div>
+        <div class="hero-orb hero-orb-3"></div>
+        <div class="hero-grid"></div>
+
+        <div class="hero-content">
+            <div class="hero-kicker">
+                <span class="dot"></span>
+                PEC 3 · Data storytelling
+            </div>
+            <h1 class="hero-title">
+                <span class="line-1">¿Quién</span>
+                <em class="line-2">cancela</em><span class="hero-mark">?</span>
+            </h1>
+            <p class="hero-lead">
+                117.395 reservas. 44.009 ausencias.<br>
+                La historia de por qué casi <strong>4 de cada 10</strong> reservas nunca llegan.
+            </p>
+
+            <div class="hero-meta">
+                <div class="meta-item">
+                    <span class="meta-label">Hoteles</span>
+                    <span class="meta-value">Lisboa + Algarve</span>
+                </div>
+                <div class="meta-item">
+                    <span class="meta-label">Periodo</span>
+                    <span class="meta-value">2015 — 2017</span>
+                </div>
+                <div class="meta-item">
+                    <span class="meta-label">Registros</span>
+                    <span class="meta-value">117.395</span>
+                </div>
+            </div>
+
+            <div class="hero-scroll">
+                <span>Explora la historia</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </div>
+        </div>
+    </section>
+
+    <div id="scrolly">
+        <div id="vis-container">
+            <div id="chart-card">
+                <div class="chart-header">
+                    <div class="chart-chapter">
+                        <span class="chapter-num" id="chapter-num">01</span>
+                        <span class="chapter-name" id="chapter-name">El problema</span>
+                    </div>
+                    <div class="chart-progress">
+                        <span id="chart-progress-text">1 / 8</span>
+                    </div>
+                </div>
+
+                <div class="chart-body">
+                    <svg id="chart" viewBox="0 0 800 540" preserveAspectRatio="xMidYMid meet"></svg>
+                    <div id="recs-overlay" aria-hidden="true">
+                        <div class="recs-header">
+                            <span class="recs-tag">Plan de acción</span>
+                            <h3 class="recs-title">Tres movimientos<br><em>concretos</em></h3>
+                        </div>
+                        <div class="recs-grid">
+                            <article class="rec-card">
+                                <div class="rec-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+                                </div>
+                                <span class="rec-num">01</span>
+                                <h4 class="rec-title">Depósitos para reservas lejanas</h4>
+                                <p class="rec-text">Más de 90 días de antelación: aplicar depósitos disuasorios en los tramos de mayor riesgo.</p>
+                            </article>
+                            <article class="rec-card">
+                                <div class="rec-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                                </div>
+                                <span class="rec-num">02</span>
+                                <h4 class="rec-title">Retención en grupos y agencias</h4>
+                                <p class="rec-text">Grupos (hasta 71,9 %) y Agencias online (hasta 53,6 %) son los más volátiles. Recordatorios y campañas específicas.</p>
+                            </article>
+                            <article class="rec-card">
+                                <div class="rec-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                                </div>
+                                <span class="rec-num">03</span>
+                                <h4 class="rec-title">Fomentar la personalización</h4>
+                                <p class="rec-text">Una sola solicitud especial reduce la cancelación a la mitad. Invitar al huésped a pedir.</p>
+                            </article>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chart-footer">
+                    <span class="chart-source">Fuente: Hotel Booking Demand · Antonio, Almeida &amp; Nunes (2019)</span>
+                    <span class="chart-legend">
+                        <span class="legend-item"><span class="legend-dot" style="background:#34D399"></span>&lt; 25 %</span>
+                        <span class="legend-item"><span class="legend-dot" style="background:#FBBF24"></span>25 – 40 %</span>
+                        <span class="legend-item"><span class="legend-dot" style="background:#F87171"></span>&gt; 40 %</span>
+                        <span class="legend-item legend-ref">
+                            <svg width="20" height="8" viewBox="0 0 20 8" aria-hidden="true"><line x1="0" y1="4" x2="20" y2="4" stroke="#F87171" stroke-width="1.4" stroke-dasharray="4 4"/></svg>
+                            Media · 37,5 %
+                        </span>
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <div id="steps">
+            <article class="step" data-step="0" data-chapter="El problema" data-chapter-num="01">
+                <h2 class="step-title">Casi <em>4 de cada 10</em><br>reservas no llegan</h2>
+                <p class="step-body">44.009 cancelaciones sobre 117.395 reservas registradas entre 2015 y 2017.</p>
+                <div class="step-pull">Empieza por la magnitud.</div>
+            </article>
+
+            <article class="step" data-step="1" data-chapter="La antelación" data-chapter-num="02">
+                <h2 class="step-title">La <em>antelación</em><br>lo cambia todo</h2>
+                <p class="step-body">Del <strong>9,7 %</strong> en reservas de última hora al <strong>57,2 %</strong> con más de seis meses de antelación.</p>
+                <div class="step-pull">Seis veces más riesgo.</div>
+            </article>
+
+            <article class="step" data-step="2" data-chapter="El calendario" data-chapter-num="03">
+                <h2 class="step-title">El <em>calendario</em><br>marca el pulso</h2>
+                <p class="step-body">Enero: <strong>31,0 %</strong>. Junio: <strong>41,8 %</strong>. Diez puntos de diferencia según el mes de llegada.</p>
+                <div class="step-pull">El riesgo no es constante a lo largo del año.</div>
+            </article>
+
+            <article class="step" data-step="3" data-chapter="La combinación" data-chapter-num="04">
+                <h2 class="step-title">La <em>combinación</em><br>es lo que importa</h2>
+                <p class="step-body">El canal directo resiste (máximo <strong>25,4 %</strong>). Grupos con más de 180 días: <strong>71,9 %</strong>.</p>
+                <div class="step-pull">No es un factor. Es cómo se combinan.</div>
+            </article>
+
+            <article class="step" data-step="4" data-chapter="El origen" data-chapter-num="05">
+                <h2 class="step-title">El <em>origen</em><br>marca la diferencia</h2>
+                <p class="step-body">Portugal: <strong>58,1 %</strong>. Internacional: <strong>23,8 %</strong>. El cliente más cercano es el que más cancela.</p>
+                <div class="step-pull">La cercanía no garantiza compromiso.</div>
+            </article>
+
+            <article class="step" data-step="5" data-chapter="El que pide" data-chapter-num="06">
+                <h2 class="step-title">El que <em>pide</em>,<br>se queda</h2>
+                <p class="step-body">Sin peticiones: <strong>48,3 %</strong>. Una sola petición: <strong>22,2 %</strong>. El compromiso se demuestra en los detalles.</p>
+                <div class="step-pull">Una petición. La mitad de riesgo.</div>
+            </article>
+
+            <article class="step" data-step="6" data-chapter="El hotel" data-chapter-num="07">
+                <h2 class="step-title">Dos hoteles,<br>dos <em>realidades</em></h2>
+                <p class="step-body">Hotel urbano (Lisboa): <strong>42,2 %</strong>. Resort (Algarve): <strong>28,1 %</strong>.</p>
+                <div class="step-pull">Mismo grupo, dos niveles de riesgo.</div>
+            </article>
+
+            <article class="step" data-step="7" data-chapter="La acción" data-chapter-num="08">
+                <h2 class="step-title">Qué hacer<br>con <em>todo esto</em></h2>
+                <p class="step-body">El riesgo se concentra en perfiles identificables. Predecirlo es la primera forma de gestionarlo.</p>
+                <div class="step-pull">La señal está en los detalles.</div>
+            </article>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
